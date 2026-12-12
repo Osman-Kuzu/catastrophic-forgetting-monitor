@@ -14,7 +14,9 @@ Output from that run:
 drop: old 0.30
 ```
 
-This MVP compares local JSON score maps; it does not train models or infer why a score changed.
+## How it works
+
+Save evaluation scores in two JSON objects, one from before a change and one from after it. The monitor subtracts each matching new score from its earlier score, sorts the drops, and prints those at or above the threshold. It exits with status 1 when it finds a drop, giving you a short list of evaluations to investigate.
 
 Run the test:
 
@@ -24,4 +26,4 @@ python test_forgetting.py
 
 Python standard library only. No model or network access is required.
 
-What is missing is listed in [ROADMAP.md](ROADMAP.md): metric manifests, confidence intervals, and historical run storage.
+Further work is tracked in [ROADMAP.md](ROADMAP.md).
